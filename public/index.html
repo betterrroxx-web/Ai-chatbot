@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Realtime Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app hidden">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h1>Chats</h1>
+          <button id="newRoomBtn" class="icon-btn" title="Create room">＋</button>
+        </div>
+        <input id="roomSearch" class="search" type="text" placeholder="Search room..." />
+        <div id="roomList" class="room-list"></div>
+      </aside>
+
+      <main class="chat-pane">
+        <header class="chat-header">
+          <div>
+            <h2 id="chatTitle">General</h2>
+            <p id="chatPresence" class="presence"></p>
+          </div>
+        </header>
+
+        <section id="messages" class="messages"></section>
+
+        <p id="typingIndicator" class="typing"></p>
+
+        <form id="messageForm" class="composer">
+          <input id="messageInput" type="text" placeholder="Type a message" maxlength="1000" autocomplete="off" />
+          <button type="submit">Send</button>
+        </form>
+      </main>
+    </div>
+
+    <div id="welcomeModal" class="modal-backdrop">
+      <div class="modal">
+        <h2>Welcome 👋</h2>
+        <p>Enter your name to start chatting.</p>
+        <form id="nameForm">
+          <input id="nameInput" type="text" maxlength="20" placeholder="Your name" required />
+          <button type="submit">Join chat</button>
+        </form>
+      </div>
+    </div>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <p class="meta"></p>
+        <p class="text"></p>
+      </article>
+    </template>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
